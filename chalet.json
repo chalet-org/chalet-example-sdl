@@ -5,7 +5,7 @@
 		"sdl": {
 			"kind": "git",
 			"repository": "git@github.com:libsdl-org/SDL.git",
-			"tag": "release-3.4.4"
+			"tag": "release-3.4.18"
 		}
 	},
 	"package": {
@@ -78,6 +78,18 @@
 				"SDL_DISABLE_INSTALL_CPACK=ON",
 				"SDL_DISABLE_INSTALL_DOCS=ON",
 				"SDL_CMAKE_DEBUG_POSTFIX=\"\""
+			],
+			"defines[:{linux,macos,web}]": [
+				"CMAKE_POSITION_INDEPENDENT_CODE=ON"
+			],
+			"defines[toolchain:llvm+:linux]": [
+				"CMAKE_C_FLAGS=-Wno-ignored-pragmas -Wno-error=unused-variable"
+			],
+			"defines[toolchain:emscripten]": [
+				"CMAKE_C_FLAGS=-Wno-error=unused-but-set-global"
+			],
+			"defines[:macos]": [
+				"CMAKE_OBJC_FLAGS=-Wno-deprecated-declarations"
 			],
 			"install": true
 		},
